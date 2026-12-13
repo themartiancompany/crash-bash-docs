@@ -77,6 +77,7 @@ build-doc:
 	# fi
 	cp \
 	  -r \
+	  "COPYING" \
 	  $(DOCS_MD_FILES) \
 	  $(DOCS_RST_FILES) \
 	  *".html" \
@@ -121,6 +122,18 @@ build-doc:
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
+	  pandoc \
+	    --verbose \
+	    -s \
+	      "$${PWD}/$${_file}" \
+	    -H \
+	      "$${PWD}/$${_file%.md}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -V \
+	      title:"" \
+	    -o \
+	      "$${PWD}/$${_file%.md}.html"; \
 	  rst2html \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}.html"; \
@@ -168,7 +181,8 @@ build-gh-pages:
 	  "$${PWD}/"*.md; \
 	git \
 	  add \
-	    *".html"; \
+	    *".html" \
+	    "COPYING"; \
 	git \
  	  commit \
 	    -a \
@@ -176,38 +190,9 @@ build-gh-pages:
 	    -m \
 	    "Build HTML documentation." || \
 	true
-	# for _file in $(MAN_FILES); do \
-	#   cat \
-	#     "$${_file%.rst}" | \
-	#     groff \
-	#       -mandoc \
-	#       -T \
-	#         "html" > \
-	#     "$${_file%.1.rst}.html"; \
-	# done; \
-	# rst2html \
-	#   "$${PWD}/index.rst" \
-	#   "$${PWD}/index.html"; \
-	# rm \
-	#   "$${PWD}/"*.1 \
-	#   "$${PWD}/"*".1.rst" \
-	#   "$${PWD}/"*".rst"; \
-	# git \
-	#   add \
-	#     *".html"; \
-	# git \
- 	#   commit \
-	#     -a \
-	#     -S \
-	#     -m \
-	#     "Build manual pages."
 
 install-doc:
 
-	# $(INSTALL_FILE) \
-	#   $(DOCS_MD_FILES) \
-	#   -t \
-	#   $(DOC_DIR)
 	$(INSTALL_FILE) \
 	  "README.md" \
 	  -t \
