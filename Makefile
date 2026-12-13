@@ -82,7 +82,7 @@ build-doc:
 	  *".tags" \
 	  "build"; \
 	make \
-	  build-rst-pandoc; \
+	  build-md-pandoc; \
 	make \
 	  build-rst-pandoc
 
@@ -163,7 +163,7 @@ build-rst-docutils:
 build-rst-pandoc:
 
 	cd \
-	  "build";
+	  "build"; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
