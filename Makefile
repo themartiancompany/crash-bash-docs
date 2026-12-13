@@ -127,13 +127,13 @@ build-doc:
 	    -s \
 	      "$${PWD}/$${_file}" \
 	    -H \
-	      "$${PWD}/$${_file%.md}.tags.html" \
+	      "$${PWD}/$${_file%.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
 	    -V \
 	      title:"" \
 	    -o \
-	      "$${PWD}/$${_file%.md}.html"; \
+	      "$${PWD}/$${_file%.rst}.html"; \
 	  rst2html \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}.html"; \
