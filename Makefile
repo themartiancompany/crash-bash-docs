@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 # SPDX-License-Identifier: AGPL-3.0
 
 #    -----------------------------------------------------
@@ -183,8 +181,6 @@ build-rst-pandoc:
 	      "$${PWD}/$${_file%.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
-	    -V \
-	      title:"" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
