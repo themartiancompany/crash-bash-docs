@@ -44,6 +44,8 @@ library has been written as well, which includes
 same Crash Bash functions as well as the missing
 Bash commands/functions counterpart in Javascript.
 
+- [Functions](
+    Functions.rst)
 - [Authors](
     AUTHORS.rst)
 
