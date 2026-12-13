@@ -40,6 +40,8 @@ if [[ -d "/path/to/directory" ]]; then
 fi
 ```
 
+In Bash:
+
 ```bash
 _target_directory_exists="$(
   _file_exists \
@@ -53,6 +55,8 @@ elif [[ "${_target_directory_exists}" == "n" ]]; then
 fi
 }
 ```
+
+In Javascript:
 
 ```javascript
 const
