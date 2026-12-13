@@ -83,8 +83,38 @@ build-doc:
 	  *".html" \
 	  *".tags" \
 	  "build"; \
+	make \
+	  build-rst-pandoc; \
+	make \
+	  build-rst-pandoc
+
+build-md-docutils:
+
 	cd \
-	  build; \
+	  "build"; \
+	for _file in $(DOCS_MD_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  sed \
+	    "s/.md)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  sed \
+	    "s/.rst)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.md}.html"; \
+	done
+
+build-md-pandoc:
+
+	cd \
+	  "build"; \
 	for _file in $(DOCS_MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -115,13 +145,36 @@ build-doc:
 	      title:"" \
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
-	done; \
+	done
+
+build-rst-docutils:
+
+	cd \
+	  "build"; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
+	done
+
+build-rst-pandoc:
+
+	cd \
+	  "build";
+	for _file in $(DOCS_RST_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
 	  pandoc \
 	    --verbose \
 	    -s \
@@ -134,9 +187,6 @@ build-doc:
 	      title:"" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
-	  rst2html \
-	    "$${PWD}/$${_file}" \
-	    "$${PWD}/$${_file%.rst}.html"; \
 	done
 
 build-gh-pages:
