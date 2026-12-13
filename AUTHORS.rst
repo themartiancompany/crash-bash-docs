@@ -33,11 +33,11 @@ Crash Bash documentation authors
 
 * Pellegrino Prevete
   * eth-mail
-      <dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf>
+    <dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf>
   * e-mail
-      <pellegrinoprevete@gmail.com>
+    <pellegrinoprevete@gmail.com>
 * Truocolo
   * eth-mail
-      <truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b>
+    <truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b>
   * e-mail
-      <truocolo@aol.com>
+    <truocolo@aol.com>
