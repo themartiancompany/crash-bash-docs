@@ -44,3 +44,6 @@ Crash Bash documentation authors
 
 
 `Documentation homepage <https://themartiancompany.github.io/crash-bash-docs>`_
+
+The Crash Bash documentation is released under the terms of the
+GNU Affero General Public License version 3.
