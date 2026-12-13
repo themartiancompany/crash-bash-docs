@@ -285,4 +285,4 @@ uninstall-man:
 	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
 	done
 
-.PHONY: build-man build-gh-pages install install-doc install-man publish publish-gh-pages uninstall uninstall-man
+.PHONY: build-man build-md-docutils build-md-pandoc build-rst-docutils build-rst-pandoc build-gh-pages install install-doc install-man publish publish-gh-pages uninstall uninstall-man
