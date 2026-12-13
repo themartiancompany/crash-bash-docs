@@ -42,4 +42,5 @@ Crash Bash documentation authors
   * eth-mail: `truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b <ethmailto:truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b>`_
   * e-mail: `truocolo@aol.com <mailto:truocolo@aol.com>`_
 
-`Documentation homepage <./..>`_
+
+`Documentation homepage <https://themartiancompany.github.io/crash-bash-docs>`_
