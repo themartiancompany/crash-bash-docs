@@ -224,7 +224,9 @@ build-gh-pages:
 	  "README.html" \
 	  "index.html"; \
 	rm \
-	  "$${PWD}/"*.md; \
+	  -vf \
+	  "$${PWD}/"*.md \
+	  "$${PWD}/"*.rst; \
 	git \
 	  add \
 	    *".html" \
