@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Crash Bash library functions</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <meta
+    property="og:type"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+  <meta
+    property="og:title"
+    content="Crash Bash library functions - Crash Bash (crash-bash) documentation"
+  />
+  <meta
+    property="og:description"
+    content="Crash Bash library functions list with description."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/crash-bash-docs/Functions.html"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1 id="crash-bash-documentation">Crash Bash documentation</h1>
+<p>Here follows a partial list of Crash Bash library functions.</p>
+<h5 id="dir_exists"><code>_dir_exists</code></h5>
+<p>Written to be the same as Crash Javascript, it returns <code>y</code>
+or <code>n</code>.</p>
+<p>In Javascript (but not in Bash because it’s slow), to be used in
+place of Bash’ <code>-d</code>, i.e.:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-d</span> <span class="st">&quot;/path/to/directory&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;The directory exists.&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<p>In Bash:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">_target_directory_exists</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">_file_exists</span> <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;/path/to/directory&quot;</span><span class="va">)</span><span class="st">&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">${_target_directory_exists}</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;y&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="dt">\</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;The directory exists.&quot;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">${_target_directory_exists}</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;n&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;The directory doesn&#39;t exist.&quot;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div>
+<p>In Javascript:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  _target_directory_exists <span class="op">=</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">_file_exists</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;/path/to/directory&quot;</span>)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> ( _target_directory_exists ) {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_echo</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;The directory exists.&quot;</span>)<span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h5 id="file_append"><code>_file_append</code></h5>
+<p>To be conformant with Javascript. To be used in place of
+<code>&gt;&gt;</code>, but really you shouldnt.</p>
+<h5 id="file_read"><code>_file_read</code></h5>
+<p>To be conformant with Javascript, alias for <code>cat</code>.</p>
+<h5 id="file_write"><code>_file_write</code></h5>
+<p>To be used in place of <code>&gt;</code>.</p>
+<h4 id="get_date_human"><code>_get_date_human</code></h4>
+<p>Returns a date string in an human-readable format. Implemented the
+same in <a
+href="https://themartiancompany.github.io/crash-js-docs/Functions.html#_get_date_human">Crash
+Javascript</a>.</p>
+<h4 id="get_lib"><code>_get_lib</code></h4>
+<p>Returns system library path using the <a
+href="Functions#_get_usr"><code>_get_usr</code></a> function.
+Implemented verbatim in <a
+href="https://themartiancompany.github.io./crash-js-docs/Functions.md#_lib_get">Crash
+Javascript</a>.</p>
+<h4 id="get_usr"><code>_get_usr</code></h4>
+<p>Checks where <code>env</code> with <code>command</code>, considers
+<code>bin</code> its directory and <code>usr</code> its parent. In Crash
+Javascript it’s either the parent of the directory defined in the
+<code>NODE_MODULES</code> environment variable, which if defined and its
+parent contains a <code>lib</code> directory or either the parent of the
+return of <code>ldconfig -p</code>. For more information see <a
+href="https://themartiancompany.github.io/crash-js-docs/Functions.md#_usr_get">Crash
+Javascript documentation</a>.</p>
+<h5 id="globals"><code>_globals</code></h5>
+<p>Sets a set of option and defines certain variables. This function is
+to be called in any application which imports the Crash Bash
+library.</p>
+<h5 id="global_get"><code>_global_get</code></h5>
+<p>Written to keep compatibility with Javascript. With no arguments it
+returns output of <code>env</code>, with a string argument it returns
+the variable corresponding to the string. For more information see <a
+href="https://themartiancompany.github.io/crash-js-docs/Functions.md#_global_get">Crash
+Javascript documentation</a>.</p>
+<h5 id="homedir_get"><code>_homedir_get</code></h5>
+<p>Returns <code>HOME</code> environment variable, so supposedly home
+directory location path for the given platform. If not we’ll check.</p>
+<h5 id="json_read"><code>_json_read</code></h5>
+<p>This Crash Javascript function reads JSON files into a variable and
+it’s <strong>not</strong> implemented in Crash Bash.</p>
+<p>It would be nice to have nestable associative arrays (i.e. Python
+dictionaries or Javascript objects) in GNU Bash but that’s not available
+currently. It’s possible to write something which reads a JSON file into
+a set of variables in GNU Bash but I’m not in the mood of doing it
+now.</p>
+<h5 id="lib_get"><code>_lib_get</code></h5>
+<p>Return the location of the system libraries directory
+(i.e. <code>&lt;usr&gt;/lib</code>); the value is obtained through
+<code>_get_usr</code>. On Crash Javascript it’s derived from
+<code>ldconfig</code>. It should seamlessly works cross-platform.</p>
+<h5 id="msg_error"><code>_msg_error</code></h5>
+<p>Error function for applications. It takes the application name from
+the <code>app_name</code> variable. Implemented verbatim in Crash
+Javascript.</p>
+<h5 id="msg_info"><code>_msg_info</code></h5>
+<p>Error function for applications. It takes the application name from
+the <code>app_name</code> variable. Implemented verbatim in Crash
+Javascript.</p>
+<h5 id="os_tmpdir"><code>_os_tmpdir</code></h5>
+<p>In Crash Javascript this returns <code>os.tmpdir</code> in Node.js
+environments and <code>/tmp</code> in browser environments. In Crash
+Bash it returns the parent of a directory got from a dry run of
+<code>mktemp</code>.</p>
+<h5 id="path_join"><code>_path_join</code></h5>
+<p>In Crash Javascript it joins paths but in Bash it would be so slow it
+would be just to see.</p>
+<h5 id="range"><code>_range</code></h5>
+<p>Equivalent to <code>range</code> in Python.</p>
+<h5 id="require"><code>_require</code></h5>
+<p>In Crash Javascript this function loads ES6 and Node.js modules from
+anywhere they could be installed. The equivalent in Bash is to
+<code>source</code> a bash file set by a <code>package.sh</code> in
+<code>&lt;usr&gt;/lib/&lt;require-argument&gt;</code>.</p>
+<h5 id="run"><code>_run</code></h5>
+<p>A function which runs commands synchronously and asyncrously with a
+timeout. The implementation in the <a
+href="https://themartiancompany.github.io/crash-js-docs/Functions.html#_run">Crash
+Javascript</a> calls not only commands but also functions or
+methods.</p>
+<h5 id="sourced"><code>_sourced</code></h5>
+<p>A <code>source</code> replacement to avoid sourcing the same file
+multiple times. Not implemented in Javascript I think.</p>
+<h5 id="spawn"><code>_spawn</code></h5>
+<p>Just run the command.</p>
+<h5 id="spawn_async"><code>_spawn_async</code></h5>
+<p>Just run the command but asynchronously.</p>
+<h5 id="usr_get"><code>_usr_get</code></h5>
+<p>Return the location of the user tree directory
+(i.e. <code>&lt;usr&gt;</code>). Alias for <code>_get_usr</code></p>
+<ul>
+<li><a
+href="https://themartiancompany.github.io/crash-bash-docs">Documentation
+homepage</a></li>
+</ul>
+<p>This document is released under the terms of the GNU Affero General
+Public License version 3.</p>
+</body>
+</html>
