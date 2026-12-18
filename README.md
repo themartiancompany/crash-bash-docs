@@ -55,9 +55,23 @@ Bash commands/functions counterpart in Javascript.
 A mirror of the HTML on
 [`crash-bash.docs.humaninstrumentalityproject.org`](
   )
-documentation is available on The Martian Company's
-[Github Pages](
-  https://themartiancompany.github.io/crash-bash-docs).
+documentation is available on the [Github Pages](
+  https://themartiancompany.github.io/crash-bash-docs)
+of The Martian Company's source code mirror at
+[`themartiancompany/crash-bash-docs`](
+  https://github.com/themartiancompany/crash-bash-docs).
+
+
+### Installation
+
+The documentation can be built and installed
+locally using GNU Make
+
+```bash
+make
+make \
+  install
+```
 
 ### License
 
