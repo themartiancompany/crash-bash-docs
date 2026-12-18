@@ -49,8 +49,8 @@ Bash commands/functions counterpart in Javascript.
 
 - [Functions](
     Functions.rst)
-- [Authors](
-    AUTHORS.rst)
+- [Manual pages](
+    https://crash-bash.man.humaninstrumentalityproject.org)
 
 A mirror of the HTML on
 [`crash-bash.docs.humaninstrumentalityproject.org`](
@@ -59,6 +59,12 @@ documentation is available on The Martian Company's
 [Github Pages](
   https://themartiancompany.github.io/crash-bash-docs).
 
+### License
+
 This documentation is released by Pellegrino Prevete under the terms
 of the GNU Affero General Public License
 version 3.
+
+- [Documentation Authors](
+    AUTHORS.rst)
+
