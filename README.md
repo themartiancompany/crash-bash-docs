@@ -27,7 +27,10 @@
 
 # Crash Bash documentation
 
-The Crash Bash library has been written because
+The
+[Crash Bash library](
+  https://crash-bash.humaninstrumentalityproject.org)
+has been written because
 its authors wanted to be able to write full
 GNU Bash command-line software with a brief amount of
 lines.
@@ -48,6 +51,13 @@ Bash commands/functions counterpart in Javascript.
     Functions.rst)
 - [Authors](
     AUTHORS.rst)
+
+A mirror of the HTML on
+[`crash-bash.docs.humaninstrumentalityproject.org`](
+  )
+documentation is available on The Martian Company's
+[Github Pages](
+  https://themartiancompany.github.io/crash-bash-docs).
 
 This documentation is released by Pellegrino Prevete under the terms
 of the GNU Affero General Public License
