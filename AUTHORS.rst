@@ -43,7 +43,7 @@ Crash Bash documentation authors
   * e-mail: `truocolo@aol.com <mailto:truocolo@aol.com>`_
 
 
-`Documentation homepage <https://themartiancompany.github.io/crash-bash-docs>`_
+`Documentation homepage <https://crash-bash.docs.humaninstrumentalityproject.org>`_
 
 The Crash Bash documentation is released under the terms of the
 GNU Affero General Public License version 3.
